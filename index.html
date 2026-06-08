@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Random Advice</title>
+
+</head>
+
+<body>
+    <h2>Advice</h2>
+    <p id="advice"> </p>
+
+    <p id="ShowAdvice"></p>
+
+    <h4>Comments</h4>
+    <p id="id"></p>
+
+    <button id="btn">Get Random Advice </button>
+
+
+
+    <script>
+
+        document.querySelector("#btn").addEventListener("click", function () {
+
+            fetch("http://api.adviceslip.com/advice?=Date.now()")
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+
+                    document.querySelector("#advice").innerHTML = data.slip.advice;
+
+                    document.querySelector("#id").innerHTML = `ID: ${data.slip.id}`;
+
+
+                });
+
+
+
+
+        });
+
+
+
+
+
+    </script>
+</body>
+
+</html>
+
+<!-- Date.now() is used to prevent caching of the API response and to get different advice on every click. -->
